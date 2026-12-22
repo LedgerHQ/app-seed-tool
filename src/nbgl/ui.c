@@ -37,6 +37,16 @@
 #include "./sskr_shares.h"
 #include "./layout_generic_screen.h"
 
+#if defined(TARGET_APEX_P)
+#define ICON_SEED  C_seed_stax_32px
+#define ICON_BIP39 C_bip39_stax_32px
+#define ICON_SSKR  C_sskr_stax_32px
+#else
+#define ICON_SEED  C_seed_stax_64px
+#define ICON_BIP39 C_bip39_stax_64px
+#define ICON_SSKR  C_sskr_stax_64px
+#endif
+
 #define HEADER_SIZE 50
 
 static nbgl_page_t *pageContext;
@@ -120,7 +130,7 @@ static void display_select_tool_page(void) {
                    (nbgl_touchCallback_t) &select_tool_callback);
 
     screenChildren[SELECT_TOOL_ICON_INDEX] =
-        (nbgl_obj_t *) generic_screen_set_icon(&C_seed_stax_64px);
+        (nbgl_obj_t *) generic_screen_set_icon(&ICON_SEED);
     screenChildren[SELECT_TOOL_TEXT_INDEX] =
         (nbgl_obj_t *) generic_screen_set_title(screenChildren[SELECT_TOOL_ICON_INDEX]);
     ((nbgl_text_area_t *) screenChildren[SELECT_TOOL_TEXT_INDEX])->text =
@@ -163,7 +173,7 @@ static void select_recover_bip39_choice(bool bip39_rec) {
 
 void display_select_recover_bip39_page(void) {
     nbgl_useCaseChoice(
-        &C_bip39_stax_64px,
+        &ICON_BIP39,
         "Recover BIP39 Phrase?",
         "Choose if you wish to\nrecover the BIP39 phrase\nfrom your valid\nSSKR shares.",
         "Recover BIP39",
@@ -185,7 +195,7 @@ static void select_generate_sskr_choice(bool sskr_gen) {
 }
 
 void display_select_generate_sskr_page(void) {
-    nbgl_useCaseChoice(&C_sskr_stax_64px,
+    nbgl_useCaseChoice(&ICON_SSKR,
                        "Generate SSKR Phrase?",
                        "Choose if you wish to\ngenerate SSKR shares from\nyour valid BIP39 phrase.",
                        "Generate SSKR",
@@ -242,7 +252,7 @@ static void display_bip39_select_phrase_length_page(void) {
                    (nbgl_touchCallback_t) &select_bip39_phrase_length_callback);
 
     screenChildren[SELECT_BIP39_PHRASE_LENGTH_ICON_INDEX] =
-        (nbgl_obj_t *) generic_screen_set_icon(&C_bip39_stax_64px);
+        (nbgl_obj_t *) generic_screen_set_icon(&ICON_BIP39);
     screenChildren[SELECT_BIP39_PHRASE_LENGTH_TEXT_INDEX] = (nbgl_obj_t *) generic_screen_set_title(
         screenChildren[SELECT_BIP39_PHRASE_LENGTH_ICON_INDEX]);
     ((nbgl_text_area_t *) screenChildren[SELECT_BIP39_PHRASE_LENGTH_TEXT_INDEX])->text =
@@ -487,7 +497,7 @@ static void display_home_page() {
 
     nbgl_useCaseHomeAndSettings(
         APPNAME,
-        &C_seed_stax_64px,
+        &ICON_SEED,
         "This Ledger application\nprovides some useful seed\nmanagement utilities.",
         INIT_HOME_PAGE,
         NULL,
@@ -500,6 +510,8 @@ static void display_home_page() {
 #define DEVICE "Ledger Stax"
 #elif defined(TARGET_FLEX)
 #define DEVICE "Ledger Flex"
+#elif defined(TARGET_APEX_P)
+#define DEVICE "Ledger Nano Gen5"
 #endif
 
 /*
@@ -534,9 +546,15 @@ static void display_check_result_page(const bool result) {
          "on this " DEVICE ".",
          "The SSKR Recovery Phrase\nyou have entered\nmatches the one present\n"
          "on this " DEVICE "."}};
+#if defined(TARGET_APEX_P)
+    static const nbgl_icon_details_t *icons[3] = {&C_Denied_Circle_48px,
+                                                  &C_Important_Circle_48px,
+                                                  &C_Check_Circle_48px};
+#else
     static const nbgl_icon_details_t *icons[3] = {&C_Denied_Circle_64px,
                                                   &C_Important_Circle_64px,
                                                   &C_Check_Circle_64px};
+#endif
 
     nbgl_pageInfoDescription_t info = {
         .centeredInfo.icon = icons[result + seed_match],

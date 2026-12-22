@@ -35,6 +35,8 @@ nbgl_image_t *generic_screen_set_icon(const nbgl_icon_details_t *icon) {
     uint8_t divide = 1;
 #elif defined(TARGET_FLEX)
     uint8_t divide = 2;
+#elif defined(TARGET_APEX_P)
+    uint8_t divide = 8;
 #endif
     image->obj.alignmentMarginX = ICON_X / divide;
     image->obj.alignmentMarginY = ICON_Y / divide;
@@ -48,14 +50,22 @@ nbgl_text_area_t *generic_screen_set_title(nbgl_obj_t *align_to) {
     textArea->textColor = BLACK;
     textArea->text = "";
     textArea->textAlignment = CENTER;
+#if defined(TARGET_APEX_P)
+    textArea->fontId = SMALL_BOLD_1BPP_FONT;
+#else
     textArea->fontId = LARGE_MEDIUM_FONT;
+#endif
     textArea->obj.area.width = SCREEN_WIDTH - 2 * BORDER_MARGIN;
     textArea->obj.area.height = nbgl_getTextHeight(textArea->fontId, textArea->text);
     textArea->style = NO_STYLE;
     textArea->obj.alignment = BOTTOM_MIDDLE;
     textArea->obj.alignTo = align_to;
     textArea->obj.alignmentMarginX = 0;
+#if defined(TARGET_APEX_P)
+    textArea->obj.alignmentMarginY = 8;
+#else
     textArea->obj.alignmentMarginY = BORDER_MARGIN;
+#endif
     return textArea;
 }
 

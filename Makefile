@@ -45,10 +45,11 @@ ICON_NANOSP = glyphs/seed_nanox.gif
 ICON_NANOX  = glyphs/seed_nanox.gif
 ICON_STAX   = glyphs/seed_stax_32px.gif
 ICON_FLEX   = glyphs/seed_flex_40px.gif
+ICON_APEX_P = glyphs/seed_stax_32px.gif
 
 #DEFINES += HAVE_ELECTRUM
 
-ifneq ($(TARGET_NAME), $(filter $(TARGET_NAME), TARGET_STAX TARGET_FLEX))
+ifneq ($(TARGET_NAME), $(filter $(TARGET_NAME), TARGET_STAX TARGET_FLEX TARGET_APEX_P))
     $(info Using BAGL)
     ifeq ($(TARGET_NAME),TARGET_NANOS)
         DISABLE_STANDARD_USB = 1
