@@ -1,6 +1,9 @@
 ---
 name: GitHub release
 
+permissions:
+  contents: read
+
 on:
   push:
     tags:
