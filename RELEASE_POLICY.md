@@ -2,7 +2,7 @@ Release Policy
 ==============
 
 Every so often a new release is tagged on the develop branch and is
-assigned a vX.Y.Z version number, where X is incremented each time a release
+assigned a X.Y.Z version number, where X is incremented each time a release
 contains breaking changes, Y is incremented on changes such as added features,
 and Z is incremented if a release contains only bugfixes and other minor
 changes.
@@ -28,14 +28,15 @@ While on the develop branch:
 
 - Create a signed commit with the changes.
 
-- Create a signed tag vX.Y.Z (the lowercase 'v' is important)
+- Create a signed tag X.Y.Z (no 'v' prefix). It must match the latest `CHANGELOG` entry
 
 - The tag should contain a comment in the same format as the `CHANGELOG` file for that release
 
 - Push the commit and tag to GitHub.
 
-- Pushing the tag will trigger the "Release Workflow" GitHub Action. This action will build the application 
-for all device types, package the binaries and then create a release page at https://github.com/aido/app-seed-tool/releases 
+- Pushing the tag will trigger the "GitHub release" GitHub Action. This action will build the application
+for all device types and then create a release with one ELF file per device at
+https://github.com/LedgerHQ/app-seed-tool/releases
 
 Changelog template
 ------------------
